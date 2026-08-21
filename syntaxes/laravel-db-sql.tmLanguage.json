@@ -1,0 +1,196 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Laravel DB SQL Injection",
+    "scopeName": "inline.sql.laravel-db.php",
+    "injectionSelector": "L:source.php -comment -string",
+    "patterns": [
+        {
+            "include": "#double-quoted-single-line-query"
+        },
+        {
+            "include": "#single-quoted-single-line-query"
+        },
+        {
+            "include": "#double-quoted-query"
+        },
+        {
+            "include": "#single-quoted-query"
+        }
+    ],
+    "repository": {
+        "double-quoted-single-line-query": {
+            "name": "meta.function-call.laravel-db.php",
+            "match": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(\")((?:\\\\.|[^\"\\\\])*)(\")",
+            "captures": {
+                "1": {
+                    "name": "support.class.laravel-db.php"
+                },
+                "2": {
+                    "name": "keyword.operator.scope-resolution.php"
+                },
+                "3": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "4": {
+                    "name": "meta.function-call.php"
+                },
+                "5": {
+                    "name": "punctuation.definition.string.begin.php"
+                },
+                "6": {
+                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "patterns": [
+                        {
+                            "include": "#php-interpolation"
+                        },
+                        {
+                            "include": "source.sql"
+                        }
+                    ]
+                },
+                "7": {
+                    "name": "punctuation.definition.string.end.php"
+                }
+            }
+        },
+        "single-quoted-single-line-query": {
+            "name": "meta.function-call.laravel-db.php",
+            "match": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(')((?:\\\\.|[^'\\\\])*)(')",
+            "captures": {
+                "1": {
+                    "name": "support.class.laravel-db.php"
+                },
+                "2": {
+                    "name": "keyword.operator.scope-resolution.php"
+                },
+                "3": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "4": {
+                    "name": "meta.function-call.php"
+                },
+                "5": {
+                    "name": "punctuation.definition.string.begin.php"
+                },
+                "6": {
+                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "patterns": [
+                        {
+                            "include": "source.sql"
+                        }
+                    ]
+                },
+                "7": {
+                    "name": "punctuation.definition.string.end.php"
+                }
+            }
+        },
+        "double-quoted-query": {
+            "name": "meta.function-call.laravel-db.php",
+            "contentName": "meta.embedded.inline.sql.laravel-db",
+            "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(\")",
+            "beginCaptures": {
+                "1": {
+                    "name": "support.class.laravel-db.php"
+                },
+                "2": {
+                    "name": "keyword.operator.scope-resolution.php"
+                },
+                "3": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "4": {
+                    "name": "meta.function-call.php"
+                },
+                "5": {
+                    "name": "punctuation.definition.string.begin.php"
+                }
+            },
+            "end": "^((?:\\\\.|[^\"\\\\])*)(\")",
+            "applyEndPatternLast": false,
+            "endCaptures": {
+                "1": {
+                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "patterns": [
+                        {
+                            "include": "#php-interpolation"
+                        },
+                        {
+                            "include": "source.sql"
+                        }
+                    ]
+                },
+                "2": {
+                    "name": "punctuation.definition.string.end.php"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#php-interpolation"
+                },
+                {
+                    "include": "source.sql"
+                }
+            ]
+        },
+        "single-quoted-query": {
+            "name": "meta.function-call.laravel-db.php",
+            "contentName": "meta.embedded.inline.sql.laravel-db",
+            "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(')",
+            "beginCaptures": {
+                "1": {
+                    "name": "support.class.laravel-db.php"
+                },
+                "2": {
+                    "name": "keyword.operator.scope-resolution.php"
+                },
+                "3": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "4": {
+                    "name": "meta.function-call.php"
+                },
+                "5": {
+                    "name": "punctuation.definition.string.begin.php"
+                }
+            },
+            "end": "^((?:\\\\.|[^'\\\\])*)(')",
+            "applyEndPatternLast": false,
+            "endCaptures": {
+                "1": {
+                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "patterns": [
+                        {
+                            "include": "source.sql"
+                        }
+                    ]
+                },
+                "2": {
+                    "name": "punctuation.definition.string.end.php"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "source.sql"
+                }
+            ]
+        },
+        "php-interpolation": {
+            "patterns": [
+                {
+                    "match": "\\{(\\$[a-zA-Z_][a-zA-Z0-9_]*)\\}",
+                    "name": "meta.embedded.expression.php",
+                    "captures": {
+                        "1": {
+                            "name": "variable.other.php"
+                        }
+                    }
+                },
+                {
+                    "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*",
+                    "name": "variable.other.php"
+                }
+            ]
+        }
+    }
+}

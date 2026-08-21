@@ -1,0 +1,43 @@
+{
+    "name": "laravel-db-sql",
+    "displayName": "Laravel DB SQL Highlighting",
+    "description": "Adds SQL syntax highlighting to raw SQL strings passed to Laravel's DB facade.",
+    "version": "0.1.3",
+    "publisher": "ashpowell",
+    "author": {
+        "name": "Ash Powell",
+        "url": "https://marketplace.visualstudio.com/publishers/ashpowell"
+    },
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "laravel",
+        "php",
+        "sql",
+        "syntax highlighting"
+    ],
+    "extensionKind": [
+        "ui",
+        "workspace"
+    ],
+    "contributes": {
+        "grammars": [
+            {
+                "scopeName": "inline.sql.laravel-db.php",
+                "path": "./syntaxes/laravel-db-sql.tmLanguage.json",
+                "injectTo": [
+                    "source.php",
+                    "text.html.php"
+                ],
+                "embeddedLanguages": {
+                    "meta.embedded.inline.sql.laravel-db": "sql"
+                }
+            }
+        ]
+    }
+}
