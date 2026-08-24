@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+- Give embedded queries the standard `source.sql` root scope so colour themes
+  apply the same SQL-specific rules used in standalone SQL documents.
+- Mark embedded query tokens as source code rather than PHP string content.
+- Prevent competing PHP string-injection grammars from claiming a multiline
+  query's closing quote when it starts at the beginning of a line.
+
 ## 0.1.3
 
 - Prevent competing PHP string grammars from intercepting the closing quote of

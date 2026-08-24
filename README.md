@@ -4,7 +4,9 @@ Adds SQL syntax highlighting to raw SQL strings passed directly to Laravel's
 `DB` facade in PHP files.
 
 The extension is declarative: it injects VS Code's built-in SQL TextMate grammar
-into recognised PHP strings and does not run any extension code.
+into recognised PHP strings and gives the query the same `source.sql` scope as a
+standalone SQL document. This allows colour themes to apply their SQL-specific
+rules and does not require any extension code to run.
 
 ## Supported calls
 

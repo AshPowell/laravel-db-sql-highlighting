@@ -38,7 +38,7 @@
                     "name": "punctuation.definition.string.begin.php"
                 },
                 "6": {
-                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "name": "string.quoted.double.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
                             "include": "#php-interpolation"
@@ -73,7 +73,7 @@
                     "name": "punctuation.definition.string.begin.php"
                 },
                 "6": {
-                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "name": "string.quoted.single.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
                             "include": "source.sql"
@@ -87,7 +87,7 @@
         },
         "double-quoted-query": {
             "name": "meta.function-call.laravel-db.php",
-            "contentName": "meta.embedded.inline.sql.laravel-db",
+            "contentName": "string.quoted.double.php meta.embedded.inline.sql.laravel-db source.sql",
             "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(\")",
             "beginCaptures": {
                 "1": {
@@ -110,7 +110,7 @@
             "applyEndPatternLast": false,
             "endCaptures": {
                 "1": {
-                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "name": "string.quoted.double.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
                             "include": "#php-interpolation"
@@ -135,7 +135,7 @@
         },
         "single-quoted-query": {
             "name": "meta.function-call.laravel-db.php",
-            "contentName": "meta.embedded.inline.sql.laravel-db",
+            "contentName": "string.quoted.single.php meta.embedded.inline.sql.laravel-db source.sql",
             "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(')",
             "beginCaptures": {
                 "1": {
@@ -158,7 +158,7 @@
             "applyEndPatternLast": false,
             "endCaptures": {
                 "1": {
-                    "name": "meta.embedded.inline.sql.laravel-db",
+                    "name": "string.quoted.single.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
                             "include": "source.sql"
