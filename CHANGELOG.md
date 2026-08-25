@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Add SQL highlighting for single-line and multiline strings passed to the
+  query builder's `selectRaw()` method.
+
 ## 0.1.4
 
 - Give embedded queries the standard `source.sql` root scope so colour themes

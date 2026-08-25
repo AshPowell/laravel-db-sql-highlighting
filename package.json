@@ -1,8 +1,8 @@
 {
     "name": "laravel-db-sql",
     "displayName": "Laravel DB SQL Highlighting",
-    "description": "Adds SQL syntax highlighting to raw SQL strings passed to Laravel's DB facade.",
-    "version": "0.1.4",
+    "description": "Adds SQL syntax highlighting to raw SQL strings passed to Laravel's DB facade and query builder.",
+    "version": "0.1.5",
     "publisher": "ashpowell",
     "author": {
         "name": "Ash Powell",

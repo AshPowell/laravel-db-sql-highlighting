@@ -20,7 +20,7 @@
     "repository": {
         "double-quoted-single-line-query": {
             "name": "meta.function-call.laravel-db.php",
-            "match": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(\")((?:\\\\.|[^\"\\\\])*)(\")",
+            "match": "(?ix)(?:(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))|(->)(selectRaw))(\\s*\\(\\s*)(\")((?:\\\\.|[^\"\\\\])*)(\")",
             "captures": {
                 "1": {
                     "name": "support.class.laravel-db.php"
@@ -32,12 +32,18 @@
                     "name": "entity.name.function.laravel-db.php"
                 },
                 "4": {
-                    "name": "meta.function-call.php"
+                    "name": "keyword.operator.class.php"
                 },
                 "5": {
-                    "name": "punctuation.definition.string.begin.php"
+                    "name": "entity.name.function.laravel-db.php"
                 },
                 "6": {
+                    "name": "meta.function-call.php"
+                },
+                "7": {
+                    "name": "punctuation.definition.string.begin.php"
+                },
+                "8": {
                     "name": "string.quoted.double.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
@@ -48,14 +54,14 @@
                         }
                     ]
                 },
-                "7": {
+                "9": {
                     "name": "punctuation.definition.string.end.php"
                 }
             }
         },
         "single-quoted-single-line-query": {
             "name": "meta.function-call.laravel-db.php",
-            "match": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(')((?:\\\\.|[^'\\\\])*)(')",
+            "match": "(?ix)(?:(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))|(->)(selectRaw))(\\s*\\(\\s*)(')((?:\\\\.|[^'\\\\])*)(')",
             "captures": {
                 "1": {
                     "name": "support.class.laravel-db.php"
@@ -67,12 +73,18 @@
                     "name": "entity.name.function.laravel-db.php"
                 },
                 "4": {
-                    "name": "meta.function-call.php"
+                    "name": "keyword.operator.class.php"
                 },
                 "5": {
-                    "name": "punctuation.definition.string.begin.php"
+                    "name": "entity.name.function.laravel-db.php"
                 },
                 "6": {
+                    "name": "meta.function-call.php"
+                },
+                "7": {
+                    "name": "punctuation.definition.string.begin.php"
+                },
+                "8": {
                     "name": "string.quoted.single.php meta.embedded.inline.sql.laravel-db source.sql",
                     "patterns": [
                         {
@@ -80,7 +92,7 @@
                         }
                     ]
                 },
-                "7": {
+                "9": {
                     "name": "punctuation.definition.string.end.php"
                 }
             }
@@ -88,7 +100,7 @@
         "double-quoted-query": {
             "name": "meta.function-call.laravel-db.php",
             "contentName": "string.quoted.double.php meta.embedded.inline.sql.laravel-db source.sql",
-            "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(\")",
+            "begin": "(?ix)(?:(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))|(->)(selectRaw))(\\s*\\(\\s*)(\")",
             "beginCaptures": {
                 "1": {
                     "name": "support.class.laravel-db.php"
@@ -100,9 +112,15 @@
                     "name": "entity.name.function.laravel-db.php"
                 },
                 "4": {
-                    "name": "meta.function-call.php"
+                    "name": "keyword.operator.class.php"
                 },
                 "5": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "6": {
+                    "name": "meta.function-call.php"
+                },
+                "7": {
                     "name": "punctuation.definition.string.begin.php"
                 }
             },
@@ -136,7 +154,7 @@
         "single-quoted-query": {
             "name": "meta.function-call.laravel-db.php",
             "contentName": "string.quoted.single.php meta.embedded.inline.sql.laravel-db source.sql",
-            "begin": "(?ix)(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))(\\s*\\(\\s*)(')",
+            "begin": "(?ix)(?:(?<![a-z0-9_$])((?:\\\\?[a-z_][a-z0-9_]*\\\\)*DB)(::)((?:select(?:One|ResultSets)?|scalar|insert|update|delete|statement|affectingStatement|unprepared|raw))|(->)(selectRaw))(\\s*\\(\\s*)(')",
             "beginCaptures": {
                 "1": {
                     "name": "support.class.laravel-db.php"
@@ -148,9 +166,15 @@
                     "name": "entity.name.function.laravel-db.php"
                 },
                 "4": {
-                    "name": "meta.function-call.php"
+                    "name": "keyword.operator.class.php"
                 },
                 "5": {
+                    "name": "entity.name.function.laravel-db.php"
+                },
+                "6": {
+                    "name": "meta.function-call.php"
+                },
+                "7": {
                     "name": "punctuation.definition.string.begin.php"
                 }
             },

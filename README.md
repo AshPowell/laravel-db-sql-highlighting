@@ -1,7 +1,7 @@
 # Laravel DB SQL Highlighting
 
 Adds SQL syntax highlighting to raw SQL strings passed directly to Laravel's
-`DB` facade in PHP files.
+`DB` facade or query builder in PHP files.
 
 The extension is declarative: it injects VS Code's built-in SQL TextMate grammar
 into recognised PHP strings and gives the query the same `source.sql` scope as a
@@ -21,9 +21,13 @@ rules and does not require any extension code to run.
 - `DB::affectingStatement()`
 - `DB::unprepared()`
 - `DB::raw()`
+- `$query->selectRaw()`
 
 Leading namespace paths are supported, including `\DB` and
 `\Illuminate\Support\Facades\DB`.
+
+The `selectRaw()` query-builder method is supported on Eloquent and database
+query chains, including `Model::query()->selectRaw()`.
 
 Single-quoted PHP strings are also supported. PHP variables in double-quoted
 queries retain PHP variable highlighting.
